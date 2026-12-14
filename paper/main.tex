@@ -1,0 +1,390 @@
+\documentclass[10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A four-state Markovian Mpemba effect in which every triplet test fails},pdfauthor={Samuil Petkov}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\T}{\mathsf T}
+
+\title{A four-state Markovian Mpemba effect\\ in which every triplet test fails}
+\author{Samuil Petkov\\[2pt]
+\small Department of Physics, \'Ecole normale sup\'erieure, Universit\'e PSL, Paris, France\\
+\small \texttt{samuil.petkov@phys.ens.psl.eu}}
+\date{12 September 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Avitan, Factor and Gelbwaser-Klimovsky derived necessary conditions on the transition rates of a three-level system for the Markovian Mpemba effect, and proposed applying them to every triplet of levels of an $N$-level system.  For a zero-temperature bath and non-degenerate spectrum they proved that a strong violation of the conditions in all triplets excludes the effect; for non-zero temperature they conjectured, on the basis of numerical sampling, that violation in all triplets excludes it.  We give an explicit reversible four-state chain, with energies $U(0,1,2,64)$ and a bath at inverse temperature $\ln 2/U$, in which all four triplet conditions fail strictly and yet a hotter thermal initial state has a strictly smaller slow-mode amplitude than a colder one.  This is a direct Mpemba effect, so the finite-temperature conjecture fails for $N=4$.  The example is marginal: it uses Boltzmann weights of order $2^{-64}$, initial temperatures of order $10^2\,U$, a relative amplitude gap of about $0.07\%$, and three of the four triplets fail by margins of order $10^{-6}$.  We then give a second, less marginal example with energies $(0,\tfrac1{30},0.434,5)$, bath inverse temperature $3$ and initial inverse temperatures $0.06$ and $\tfrac16$: every triplet fails by at least $1.08\times10^{-3}$ relative to its largest rate, and the relative amplitude gap is $1.22\%$.  A variant of the second example with rational Boltzmann factors has the same properties and is certified in exact rational arithmetic without exponential enclosures.  All claims are reduced to finite exact rational or rational-interval computations, which we describe.  In both examples the ground level escapes more slowly than the slowest mode relaxes; an exact elimination identity shows that the slow mode then sees effective couplings between the excited levels that depend on the slowest eigenvalue, and these are not visible to tests built from the original rates.
+\end{abstract}
+
+\noindent\textit{Mathematics Subject Classification (2020).} Primary 82C05; Secondary 60J27.
+
+\smallskip
+\noindent\textit{Keywords.} Mpemba effect; continuous-time Markov chains; detailed balance; relaxation to equilibrium; slowest relaxation mode; counterexample; interval arithmetic.
+
+\section{Setting}
+
+Consider $N$ levels with energies $E_1<\dots<E_N$ and a continuous-time Markov chain $\dot p=Mp$ on column probability vectors, with $M_{ij}=a_{ij}\ge0$ the rate $j\to i$ for $i\ne j$ and $M_{jj}=-\sum_{i\ne j}a_{ij}$, as in \cite[Eq.~(1)]{AFG}.  The rates satisfy detailed balance with respect to the bath, $a_{ij}e^{-\beta_bE_j}=a_{ji}e^{-\beta_bE_i}$, so that $\pi(\beta_b)$ is stationary, where $\pi(\beta)_i=e^{-\beta E_i}/Z(\beta)$.
+
+If the slowest nonzero eigenvalue $\lambda_2$ of $M$ is simple, with right eigenvector $V_2$ and left eigenvector $\ell$ normalized by $\ell^\T V_2=1$, then for the initial state $p(0)=\pi(\beta)$,
+\[
+p(t)-\pi(\beta_b)=b(\beta)\,e^{\lambda_2t}V_2+O\bigl(e^{\lambda_3t}\bigr),\qquad b(\beta)=\ell^\T\pi(\beta),
+\]
+where $\lambda_3<\lambda_2$ is the next eigenvalue; $b$ is the coefficient $b_2$ of \cite[Eq.~(2)]{AFG}, going back to \cite{LuRaz}.  For two initial temperatures above the bath temperature, $\beta_h<\beta_c<\beta_b$, a \emph{direct Mpemba effect} occurs when $|b(\beta_h)|<|b(\beta_c)|$: the hotter state is asymptotically closer to equilibrium.  This is the criterion of \cite{LuRaz} and \cite[Sec.~II]{KRHV}; a \emph{strong} effect in the sense of \cite[Sec.~III]{KRHV} would require in addition $b=0$ at some initial temperature.  For a review of the Mpemba effect and related anomalous relaxation phenomena see \cite{TBLRV}.
+
+\paragraph{The triplet tests.}  For three levels $i<j<k$ write $-=i$, $0=j$, $+=k$, $\Delta_{0-}=E_j-E_i$, and $C_{+-}=1+\tfrac12e^{-\beta_b(E_k-E_i)}$, $C_{+0}=1+\tfrac12e^{-\beta_b(E_k-E_j)}$.  With the original rates of $M$, set
+\[
+\kappa=\frac{a_{-+}+a_{0+}}{a_{-0}\bigl(1+e^{-\beta_b\Delta_{0-}}\bigr)}.
+\]
+The necessary conditions of \cite[Eq.~(3)]{AFG} are
+\begin{align}
+&\kappa\ge1:\quad a_{-+}C_{+-}-a_{0+}C_{+0}>a_{-0}\bigl(1-e^{-\beta_b\Delta_{0-}}\bigr),\label{eq:t1}\\
+&\kappa\le1:\quad a_{-+}e^{-\beta_b\Delta_{0-}}>a_{0+}.\label{eq:t2}
+\end{align}
+(The letter $k$ is used for $\kappa$ in \cite{AFG}.)  A triplet \emph{fails} the test if the inequality of its branch does not hold.  In all triplets below $\kappa\ne1$, so the convention at $\kappa=1$ plays no role.
+
+\paragraph{What is proved in \cite{AFG}.}  For $N$ levels one applies \eqref{eq:t1}--\eqref{eq:t2} to every triplet with the original rates.  For a zero-temperature bath (triangular $M$), with non-degenerate eigenvalues and the strong violation $a_{-0}>a_{-+}+a_{0+}$ in every triplet, \cite{AFG} proves that the $N$-level system shows no Mpemba effect.  For a non-zero-temperature bath, \cite{AFG} conjectures that if all triplets violate \eqref{eq:t1}--\eqref{eq:t2} then there is no Mpemba effect, supported by random sampling of $4$- to $7$-level systems (section ``Numerics for non-zero temperature baths'').  For $N=3$ the only triplet is the system itself and \eqref{eq:t1}--\eqref{eq:t2} are the three-level necessary conditions derived in \cite{AFG}, so the conjecture concerns $N\ge4$.  A protocol for producing the effect in $N$-level systems is developed in \cite{GK}; its Section~II restates the triplet criterion, without the zero-temperature restriction, as a result of \cite{AFG}: if no triplet satisfies the conditions, the $N$-level system shows no Markovian Mpemba effect.  The examples below are counterexamples, with $N=4$, to the finite-temperature conjecture and hence to this restatement; they are not in conflict with the zero-temperature theorem.
+
+\section{The example}
+
+Fix an energy unit $U>0$, a time unit $\tau>0$ and $0<\varepsilon\le10^{-6}$.  Let
+\[
+E=U\,(0,1,2,64),\qquad \beta_b=\frac{\ln2}{U},\qquad \delta=2^{-64},\qquad q=(1,\tfrac12,\tfrac14,\delta),
+\]
+so $\pi(\beta_b)=q/(\tfrac74+\delta)$.  With the symmetric conductances
+\[
+(d_{12},d_{13},d_{14},d_{23},d_{24},d_{34})=\bigl(1+\varepsilon,\ \tfrac53,\ 2,\ 102,\ 3,\ 3+\varepsilon\bigr),
+\]
+set $a_{ij}=q_id_{ij}/\tau$ for $i\ne j$.  Then $a_{ij}q_j=q_iq_jd_{ij}/\tau=a_{ji}q_i$, which is detailed balance, and every rate is positive (the smallest is $a_{41}=2\delta/\tau$).  Explicitly,
+\[
+\tau M_\varepsilon=
+\begin{pmatrix}
+-\frac{11}{12}-\frac\varepsilon2-2\delta & 1+\varepsilon & \frac53 & 2\\[2pt]
+\frac{1+\varepsilon}{2} & -\frac{53}{2}-\varepsilon-3\delta & 51 & \frac32\\[2pt]
+\frac5{12} & \frac{51}{2} & -\frac{158}{3}-(3+\varepsilon)\delta & \frac{3+\varepsilon}{4}\\[2pt]
+2\delta & 3\delta & (3+\varepsilon)\delta & -\frac{17}{4}-\frac\varepsilon4
+\end{pmatrix}.
+\]
+The two initial inverse temperatures are
+\[
+\beta_h=\frac{\ln(256/255)}{U}<\beta_c=\frac{\ln(128/127)}{U}<\beta_b,
+\]
+which holds because $\tfrac12<\tfrac{127}{128}<\tfrac{255}{256}<1$.  Writing $t=e^{-\beta U}$, one has $\pi(\beta)=(1,t,t^2,t^{64})/(1+t+t^2+t^{64})$, and $t_h=\tfrac{255}{256}$, $t_c=\tfrac{127}{128}$ are rational.
+
+\begin{theorem}\label{thm:main}
+For every $U,\tau>0$ and $0<\varepsilon\le10^{-6}$:
+\begin{enumerate}
+\item all four triplets $\{1,2,3\},\{1,2,4\},\{1,3,4\},\{2,3,4\}$ fail the tests \eqref{eq:t1}--\eqref{eq:t2}, each with a strict inequality;
+\item the nonzero eigenvalues of $M_\varepsilon$ are simple, and the slowest one is $\lambda_2=\mu_2/\tau$ with
+\[\mu_2\in[-2.13661042001,\,-2.13660892000];\]
+\item with the slow-mode amplitude $b$ of Section~1,
+\begin{align*}
+0.398692971890&\le b(\beta_h)\le0.398695686013,\\
+0.398971230884&\le b(\beta_c)\le0.398973922273,\\
+0.000278140493&\le b(\beta_c)-b(\beta_h)\le0.000278354761 .
+\end{align*}
+\end{enumerate}
+In particular $0<b(\beta_h)<b(\beta_c)$, so $|b(\beta_h)|<|b(\beta_c)|$: the chain shows a direct Mpemba effect although every triplet fails the test.
+\end{theorem}
+
+Changing $U$ rescales all energies and inverse temperatures together and leaves $\beta E$ unchanged; changing $\tau$ multiplies all rates and eigenvalues by a common factor.  Neither affects any statement, so below $U=\tau=1$.
+
+\section{Proof}
+
+\paragraph{(i) Triplets.}  For the triplet $i<j<k$ one has $a_{-0}=q_id_{ij}$, $a_{-+}=q_id_{ik}$, $a_{0+}=q_jd_{jk}$ and $e^{-\beta_b\Delta_{0-}}=q_j/q_i$, $C_{+-}=1+q_k/(2q_i)$, $C_{+0}=1+q_k/(2q_j)$.  Direct substitution gives the following, where ``residual'' is left side minus right side of the applicable inequality \eqref{eq:t1} or \eqref{eq:t2}:
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+triplet & $\kappa$ & branch & residual\\
+\midrule
+$123$ & $\dfrac{316}{9(1+\varepsilon)}>1$ & \eqref{eq:t1} & $-\dfrac{499}{8}-\dfrac\varepsilon2$\\[6pt]
+$124$ & $\dfrac{7}{3(1+\varepsilon)}>1$ & \eqref{eq:t1} & $-\dfrac{\delta+\varepsilon}{2}$\\[6pt]
+$134$ & $\dfrac{3(11+\varepsilon)}{25}>1$ & \eqref{eq:t1} & $-\dfrac\delta2-\Bigl(\dfrac14+\dfrac\delta2\Bigr)\varepsilon$\\[6pt]
+$234$ & $\dfrac{9+\varepsilon}{306}<1$ & \eqref{eq:t2} & $-\dfrac\varepsilon4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, for $234$: $a_{-+}e^{-\beta_b\Delta_{0-}}-a_{0+}=\frac12\cdot3\cdot\frac12-\frac14(3+\varepsilon)=-\frac\varepsilon4$.  The $\kappa$ values lie strictly on one side of $1$ for all $0\le\varepsilon\le10^{-6}$, and every residual is strictly negative for $\varepsilon>0$.  Thus each triplet fails its test with a strict inequality.
+
+\paragraph{(ii) Spectrum.}  At $\varepsilon=0$, expanding the determinant gives $\det(zI-M_0)=z\,f(z)$ with
+\[
+f(z)=z^3+\frac{24\delta+253}{3}z^2+\frac{1008\delta^2+20380\delta+24331}{48}z+\frac{(4\delta+7)(432\delta^2+11598\delta+9707)}{96}.
+\]
+Evaluating $f$ exactly at rational endpoints shows sign changes on the disjoint intervals
+\begin{gather*}
+[-2.13660892001,-2.13660892000],\qquad[-4.25000000001,-4.24999999999],\\
+[-77.94672441334,-77.94672441332].
+\end{gather*}
+A cubic has at most three roots, so these contain all roots of $f$, each simple.  For $\varepsilon>0$ let $D=\diag(q)$ and $S_\varepsilon=D^{-1/2}M_\varepsilon D^{1/2}$, a real symmetric matrix with off-diagonal entries $\sqrt{q_iq_j}\,d_{ij}$ and the same spectrum as $M_\varepsilon$.  Only $d_{12}$ and $d_{34}$ depend on $\varepsilon$, and
+\[
+S_\varepsilon-S_0=-\varepsilon\bigl(w_{12}w_{12}^\T+w_{34}w_{34}^\T\bigr),\qquad w_{ij}=\sqrt{q_j}\,e_i-\sqrt{q_i}\,e_j .
+\]
+The vectors $w_{12},w_{34}$ have disjoint supports and squared norms $\tfrac32$ and $\tfrac14+\delta$, so $-\tfrac32\varepsilon I\preceq S_\varepsilon-S_0\preceq0$.  By Weyl's inequality each ordered eigenvalue moves down by at most $1.5\times10^{-6}$; zero remains an eigenvalue because $\pi(\beta_b)$ is stationary.  The shifted intervals
+\begin{gather*}
+\mu_2\in[-2.13661042001,-2.13660892000],\qquad \mu_3\in[-4.25000150001,-4.24999999999],\\
+\mu_4\in[-77.94672591334,-77.94672441332]
+\end{gather*}
+are disjoint and negative, which proves (ii).
+
+\paragraph{(iii) Slow left eigenvector.}  Let $B=M_\varepsilon^\T-\mu_2I$ and $J=\{1,3,4\}$.  Fix $\ell_2=1$ and solve $B_{JJ}\ell_J=-B_{J2}$ by Cramer's rule in outward-rounded rational interval arithmetic, with $\mu_2$ ranging over its enclosure and $\varepsilon$ over $[0,10^{-6}]$ independently.  This gives $\det B_{JJ}\in[131.7448386,\,131.7451652]$, so $B_{JJ}$ is invertible, and
+\begin{gather*}
+\ell_1\in[-0.746173536399,-0.746170651756],\qquad
+\ell_3\in[0.984686309510,0.984691237270],\\
+\ell_4\in[0.353067360670,0.353070507243].
+\end{gather*}
+The omitted equation (row $2$) also holds: permuting index $2$ last, $0=\det B=\det B_{JJ}\,\bigl(B_{22}-B_{2J}B_{JJ}^{-1}B_{J2}\bigr)$, and the second factor is exactly row $2$ evaluated at $\ell$.  Hence $\ell$ is a left eigenvector for $\lambda_2$.  By reversibility $V_2=\diag(\pi(\beta_b))\ell/(\ell^\T\diag(\pi(\beta_b))\ell)$ is a right eigenvector with $\ell^\T V_2=1$, so $b(\beta)=\ell^\T\pi(\beta)$ is the amplitude of Section~1.
+
+\paragraph{(iv) Amplitudes.}  Since $\pi(\beta_h)$ and $\pi(\beta_c)$ have rational entries, evaluating $\ell^\T\pi(\beta_h)$, $\ell^\T\pi(\beta_c)$ and $\ell^\T(\pi(\beta_c)-\pi(\beta_h))$ in interval arithmetic with the enclosures of (iii) gives the bounds of (iii) in Theorem~\ref{thm:main}.  The comparison $|b(\beta_h)|<|b(\beta_c)|$ does not depend on the normalization of $\ell$, since both amplitudes use the same eigenvector.  \qed
+
+\begin{remark}[Sign of $b$]
+The enclosures give $\ell_1<0<\ell_4<\ell_3<\ell_2=1$.  Hence $N(t)=\ell_1+t+\ell_3t^2+\ell_4t^{64}$ is strictly increasing for $t>0$; since $b(\beta_b)=0$, i.e.\ $N(\tfrac12)=0$, $b(\beta)>0$ for all $0\le\beta<\beta_b$.  As $b(\beta_h)<b(\beta_c)$ and $b(\beta_b)=0$, $|b|$ has an interior maximum on $(\beta_h,\beta_b)$, which is the criterion for the effect quoted in \cite{AFG}.  Since $b$ has no zero on $[0,\beta_b)$, the effect is not strong in the sense of \cite{KRHV} (its direct Mpemba index is zero).  Note also that $\ell$ is not monotone in the energy ($\ell_4<\ell_3$).
+\end{remark}
+
+\section{How marginal the first example is}
+
+The example of Theorem~\ref{thm:main} is a counterexample, not a typical case.
+\begin{itemize}
+\item \emph{Extreme weights.}  Level $4$ sits at $64U$ with $\beta_bU=\ln2$, so its bath weight is $\delta/(\tfrac74+\delta)\approx3\times10^{-20}$ and all rates into it are of order $\delta=2^{-64}$.  At the initial temperatures, by contrast, level $4$ is well populated: $t_h^{64}\approx0.78$.
+\item \emph{Near-infinite initial temperatures.}  $k_BT_h=U/\ln(256/255)\approx255.5\,U$ and $k_BT_c\approx127.5\,U$, compared with $k_BT_b\approx1.44\,U$.
+\item \emph{Small gap.}  $b(\beta_c)-b(\beta_h)\approx2.78\times10^{-4}$, about $0.07\%$ of $b(\beta_h)\approx0.3987$.
+\item \emph{Nearly passing triplets.}  Triplet $123$ fails by a wide margin, but the residuals of $124$, $134$, $234$ are $-(\delta+\varepsilon)/2$, $-\delta/2-(\frac14+\frac\delta2)\varepsilon$ and $-\varepsilon/4$, i.e.\ of order $\varepsilon\le10^{-6}$ in units of $1/\tau$.  At $\varepsilon=0$ the triplet $234$ meets \eqref{eq:t2} with equality, which is still a failure of the strict test.
+\end{itemize}
+Since for $\varepsilon>0$ every inequality in Theorem~\ref{thm:main} is strict and every quantity is continuous in the rates, small perturbations of the rates (keeping detailed balance) and of the energies preserve the conclusions; the example is therefore not an isolated point.  Section~\ref{sec:robust} gives an example with much larger margins.
+
+\section{A robust example}\label{sec:robust}
+
+For a triplet that fails its test, define the \emph{relative margin} as $-(\text{residual})/\max(a_{-0},a_{-+},a_{0+})$, with the residual of Section~3(i); it is invariant under rescaling all rates.  Take $U=\tau=1$ and
+\[
+E=\bigl(0,\tfrac1{30},\tfrac{217}{500},5\bigr),\qquad \beta_b=3,\qquad \beta_h=\tfrac3{50},\qquad \beta_c=\tfrac16,
+\]
+\[
+(d_{12},d_{13},d_{14},d_{23},d_{24},d_{34})=(0.01646,\ 2.504,\ 2.648,\ 29.12,\ 2.928,\ 3.044),
+\]
+and $a_{ij}=e^{-\beta_bE_i}d_{ij}$ for $i\ne j$, so detailed balance holds exactly.  The bath weights relative to the ground level are $1$, $e^{-0.1}\approx0.905$, $e^{-1.302}\approx0.272$ and $e^{-15}\approx3.1\times10^{-7}$.
+
+\begin{theorem}\label{thm:robust}
+For this chain $M$:
+\begin{enumerate}
+\item all four triplets fail the tests \eqref{eq:t1}--\eqref{eq:t2}, with $\kappa$, branch and relative margin
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+triplet & $\kappa$ & branch & relative margin\\
+\midrule
+$123$ & $920.240\ldots$ & \eqref{eq:t1} & $\ge1.0423$\\
+$124$ & $168.955\ldots$ & \eqref{eq:t1} & $\ge1.1060\times10^{-3}$\\
+$134$ & $1.0913\ldots$ & \eqref{eq:t1} & $\ge1.0850\times10^{-3}$\\
+$234$ & $0.10147\ldots$ & \eqref{eq:t2} & $\ge1.1974\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\item the nonzero eigenvalues $\lambda_2>\lambda_3>\lambda_4$ of $M$ are simple, with
+\begin{gather*}
+\lambda_2\in[-1.218899696,-1.218899693],\qquad \lambda_3\in[-6.125294088,-6.125294085],\\
+\lambda_4\in[-36.266646875,-36.266646872];
+\end{gather*}
+\item with the left eigenvector normalized by $\ell_1=1$,
+\begin{gather*}
+\ell_2\in[-0.8801465839,-0.8801465701],\qquad \ell_3\in[-0.7486027690,-0.7486027569],\\
+\ell_4\in[-0.0618822687,-0.0618822652],\\
+b(\beta_h)\in[-0.1760225842,-0.1760225766],\qquad b(\beta_c)\in[-0.1781722318,-0.1781722239],\\
+|b(\beta_c)|-|b(\beta_h)|\in[0.0021496470,0.0021496478],\qquad \frac{|b(\beta_c)|-|b(\beta_h)|}{|b(\beta_h)|}\in[0.0122123,0.0122124].
+\end{gather*}
+\end{enumerate}
+In particular $|b(\beta_h)|<|b(\beta_c)|$ with $\beta_h<\beta_c<\beta_b$: a direct Mpemba effect with a relative amplitude gap of $1.22\%$, while every triplet fails its test by a relative margin of at least $1.08\times10^{-3}$.
+\end{theorem}
+
+\begin{proof}
+The argument is that of Section~3, with exact rationals replaced by rational intervals because the Boltzmann factors are irrational.  Each $e^{-y}$ with rational $y\ge0$ is enclosed by writing $y=2^kz$ with $0\le z\le\frac18$, bracketing $e^{-z}$ between two consecutive partial sums of its alternating Taylor series (the terms decrease), and squaring $k$ times; all endpoints are rounded outward to multiples of $2^{-320}$.  This gives interval enclosures of all rates, of the diagonal of $M$, of $\kappa$ and of both residuals of every triplet, and (i) follows because the computed $\kappa$ intervals exclude $1$ and the relevant residual intervals are negative.  Since the columns of $M$ sum to zero, $\det(zI-M)=z\,f(z)$ with $f$ a monic cubic; expanding the determinant over the $24$ permutations in interval arithmetic encloses the coefficients of $f$, and evaluating $f$ at the six rational bracket endpoints gives strict sign changes.  The three brackets are disjoint, so they contain all roots of $f$, each simple, which is (ii).  For (iii), solve $(M^\T-\mu I)\ell=0$ with $\ell_1=1$ by Cramer's rule on the rows and columns $\{2,3,4\}$, with $\mu$ ranging over the bracket of $\lambda_2$; the denominator lies in $[113.0915273,113.0915291]$, so it is nonzero, and the omitted row holds by the Schur determinant argument of Section~3(iii).  The amplitudes are then evaluated with interval enclosures of $\pi(\beta_h)$ and $\pi(\beta_c)$; their signs agree, so $|b(\beta_c)|-|b(\beta_h)|=-\bigl(b(\beta_c)-b(\beta_h)\bigr)$, which is evaluated as $-\ell^\T(\pi(\beta_c)-\pi(\beta_h))$.
+\end{proof}
+
+\paragraph{What is and is not robust.}  Every residual in \eqref{eq:t1}--\eqref{eq:t2} is a combination of the three rates with coefficients of absolute value at most $\frac32$, so multiplying each $d_{ij}$ by a factor in $[1-\eta,1+\eta]$ with $\eta\le2.5\times10^{-4}$ keeps all four failures (and all branches) of Theorem~\ref{thm:robust}(i); the Mpemba inequality is an open condition, but we have not quantified its neighbourhood.  The energies lie in $[0,5]$ and the bath weight of the top level is $e^{-15}$ instead of $2^{-64}$.  Three features remain special: the ground pair is close in energy ($\beta_b(E_2-E_1)=0.1$) and weakly coupled directly ($d_{12}$ is the smallest conductance); the rates span about seven orders of magnitude because of the Boltzmann factor $e^{-15}$; and the initial temperatures, $k_BT_h=\frac{50}3\approx16.7$ and $k_BT_c=6$, are moderate compared with $E_4=5$ but large compared with $k_BT_b=\frac13$.  The numerical search behind this example is summarized in Appendix~\ref{app:search}; in it we found no example meeting the same margins with $\beta_h>0.1\,\beta_b$.
+
+\paragraph{An exactly rational version.}  The proof of Theorem~\ref{thm:robust} needs interval enclosures of exponentials only because its Boltzmann factors are irrational.  As in Section~2, this can be avoided by taking integer energies and rational values of $e^{-\beta U}$.
+
+\begin{proposition}\label{prop:rational}
+Let $U>0$ and $\tau=1$, and define $\beta_b,\beta_h,\beta_c$ by $e^{-\beta_bU}=\frac{19}{21}$, $e^{-\beta_hU}=\frac{499}{500}$, $e^{-\beta_cU}=\frac{179}{180}$, so that $\beta_h<\beta_c<\beta_b$.  Let $E=U(0,1,13,150)$, let $d$ be the conductances of Theorem~\ref{thm:robust}, and $a_{ij}=(\frac{19}{21})^{n_i}d_{ij}$ for $i\ne j$, where $n=(0,1,13,150)$.  Then:
+\begin{enumerate}
+\item all four triplets fail the tests \eqref{eq:t1}--\eqref{eq:t2}, on the same branches as in Theorem~\ref{thm:robust}, with relative margins at least $1.0425$ ($123$), $1.0231\times10^{-3}$ ($124$), $1.1358\times10^{-3}$ ($134$) and $1.1986\times10^{-3}$ ($234$);
+\item the nonzero eigenvalues of $M$ are simple, with
+\begin{gather*}
+\lambda_2\in[-1.2199282300,-1.2199282299],\qquad \lambda_3\in[-6.1258309069,-6.1258309068],\\
+\lambda_4\in[-36.2712922746,-36.2712922745];
+\end{gather*}
+\item with the left eigenvector normalized by $\ell_1=1$,
+\begin{gather*}
+b(\beta_h)\in[-0.1759821412,-0.1759821409],\qquad b(\beta_c)\in[-0.1781358067,-0.1781358064],\\
+\frac{|b(\beta_c)|-|b(\beta_h)|}{|b(\beta_h)|}\in[0.0122379,0.0122380].
+\end{gather*}
+\end{enumerate}
+\end{proposition}
+
+In units of $k_BT_b$ the energies are $\beta_bE=\ln\frac{21}{19}\,(0,1,13,150)\approx(0,0.1001,1.3011,15.013)$, and $\beta_h/\beta_b\approx0.0200$, $\beta_c/\beta_b\approx0.0557$; all of these are within $0.2\%$ of the corresponding values $(0,0.1,1.302,15)$, $0.02$, $0.0556$ of Theorem~\ref{thm:robust}.
+
+\begin{proof}
+All Boltzmann weights $(\frac{19}{21})^{n_i}$, $(\frac{499}{500})^{n_i}$, $(\frac{179}{180})^{n_i}$ are rational, hence so are all entries of $M$, of $\pi(\beta_h)$ and $\pi(\beta_c)$, every $\kappa$, every residual and every relative margin; (i) is an exact rational computation.  As in Section~3(ii), $\det(zI-M)=z\,f(z)$ with $f$ a cubic with rational coefficients and $f(0)\ne0$; $f$ has strict sign changes at the rational endpoints of the three disjoint brackets, which gives (ii).  For (iii), solve $(M^\T-\mu I)\ell=0$ with $\ell_1=1$ by Cramer's rule on the rows and columns $\{2,3,4\}$, with $\mu$ ranging over the bracket of $\lambda_2$, in rational interval arithmetic with exact endpoints; the denominator lies in $[113.1948667,113.1948669]$, and the omitted row holds by the Schur determinant argument of Section~3(iii).  The amplitudes are then evaluated in the same arithmetic; both are negative, and $|b(\beta_c)|-|b(\beta_h)|=-\ell^\T(\pi(\beta_c)-\pi(\beta_h))\in[0.0021536654,0.0021536656]$.  No exponential is enclosed and no endpoint is rounded.
+\end{proof}
+
+\section{Why the triplet tests do not see the effect}\label{sec:mechanism}
+
+The following two facts are elementary and hold for any reversible $N$-level chain with $\lambda_2$ simple; we include their proofs.
+
+\begin{lemma}\label{lem:monotone}
+If $\ell$ is monotone in the energy ($\ell_1\le\dots\le\ell_N$ or $\ell_1\ge\dots\ge\ell_N$), then $|b|$ is strictly decreasing on $[0,\beta_b]$; in particular there is no direct Mpemba effect.
+\end{lemma}
+
+\begin{proof}
+$\frac{d}{d\beta}\pi(\beta)_i=\pi(\beta)_i(\langle E\rangle_\beta-E_i)$, so $b'(\beta)=-\mathrm{Cov}_\beta(\ell,E)=-\frac12\sum_{i,j}\pi(\beta)_i\pi(\beta)_j(\ell_i-\ell_j)(E_i-E_j)$.  All terms have the same sign, and not all vanish because $\ell$ is not constant ($\ell^\T\pi(\beta_b)=0$ and $\ell\ne0$).  So $b$ is strictly monotone, and $b(\beta_b)=0$ gives the claim.
+\end{proof}
+
+Lemma~\ref{lem:monotone} is the discrete-state form of an argument already used for overdamped Langevin dynamics.  There the derivative of the slow-mode overlap with respect to the initial temperature is an equilibrium covariance of the slow left eigenfunction with the potential \cite[Eq.~(7)]{WV}, \cite[Eq.~(15)]{LVCWH}, and \cite[Sec.~III.D]{LVCWH} applies the Fortuin--Kasteleyn--Ginibre inequality to a monotone slow eigenfunction and a monotone potential to exclude the effect in symmetric single wells.  A decomposition of the effect into contributions of pairs of states, with factors given by differences of the second eigenfunction and of the energy, appears in the Supplemental Material of \cite{OHI}.  We did not find the statement of Lemma~\ref{lem:monotone} for finite-state chains in these works.
+
+Both examples have non-monotone $\ell$: $\ell_1<0<\ell_4<\ell_3<\ell_2$ in Theorem~\ref{thm:main} and $\ell_2<\ell_3<\ell_4<0<\ell_1$ in Theorem~\ref{thm:robust}.  The ordering of $\ell$ is a property of the slow eigenvector of the whole chain.  The next identity shows how it depends on rates outside a given triplet.  Write $\gamma_m=\sum_{j\ne m}a_{jm}$ for the escape rate of level $m$.
+
+\begin{lemma}\label{lem:elim}
+Let $M^\T\ell=\lambda\ell$ and let $m$ be a level with $\gamma_m+\lambda\ne0$.  Then for every $i\ne m$,
+\[
+\sum_{j\ne i,m}\tilde a_{ji}(\ell_j-\ell_i)=\lambda\Bigl(1+\frac{a_{mi}}{\gamma_m+\lambda}\Bigr)\ell_i,\qquad
+\tilde a_{ji}=a_{ji}+\frac{a_{jm}a_{mi}}{\gamma_m+\lambda}.
+\]
+The $\tilde a$ satisfy detailed balance with respect to $\pi(\beta_b)$ restricted to the levels $\ne m$.
+\end{lemma}
+
+\begin{proof}
+Row $i$ of $M^\T\ell=\lambda\ell$ reads $\sum_{j\ne i}a_{ji}(\ell_j-\ell_i)=\lambda\ell_i$.  Row $m$ gives $(\gamma_m+\lambda)\ell_m=\sum_{j\ne m}a_{jm}\ell_j$, hence $\ell_m-\ell_i=\bigl(\sum_{j\ne m}a_{jm}(\ell_j-\ell_i)-\lambda\ell_i\bigr)/(\gamma_m+\lambda)$.  Substituting this into row $i$ gives the identity.  Detailed balance follows from $a_{jm}a_{mi}\pi_i=a_{jm}a_{im}\pi_m=a_{mj}a_{im}\pi_j$.
+\end{proof}
+
+For a $4$-level chain and $m$ the level outside a triplet, Lemma~\ref{lem:elim} is a three-level eigen-equation for $\ell$ on the triplet, but with the couplings $\tilde a$ and a level-dependent weight on the right-hand side.  The tests \eqref{eq:t1}--\eqref{eq:t2} are applied to the original rates $a$, i.e.\ they ignore the correction $a_{jm}a_{mi}/(\gamma_m+\lambda_2)$.  This correction depends on the slowest eigenvalue $\lambda_2$ of the whole chain.  It is large when $\gamma_m$ is close to $|\lambda_2|$, and it is negative when $\gamma_m<|\lambda_2|$, in which case some $\tilde a$ can be negative and the effective three-level problem need not come from a Markov generator (in Theorem~\ref{thm:robust}, with $m=1$ and $\lambda=\lambda_2$, $\tilde a_{34}\approx-2.62$ and $\tilde a_{43}\approx-2.9\times10^{-6}$; in Theorem~\ref{thm:main} all six $\tilde a$ remain positive, floating-point evaluation).  At $\lambda=0$ the $\tilde a$ are the rates of the chain observed only on the levels $\ne m$, which is again an ordinary reversible chain.
+
+\paragraph{Observation (both examples).}  In both examples the ground level is a bottleneck: its escape rate is below the spectral gap.  The test function $\mathbf 1_{\{1\}}$ in the Rayleigh quotient of the reversible generator gives $|\lambda_2|\le\gamma_1/(1-\pi(\beta_b)_1)$, and
+\begin{itemize}
+\item in Theorem~\ref{thm:main}: $\gamma_1=\frac{11}{12}+\frac\varepsilon2+2\delta<0.92<2.13\le|\lambda_2|\le\gamma_1/(1-\pi(\beta_b)_1)\approx2.139$;
+\item in Theorem~\ref{thm:robust}: $\gamma_1\in[0.6959505683,0.6959505684]$, $\gamma_1+\lambda_2\in[-0.5229491277,-0.5229491246]$ (certified), and $\gamma_1/(1-\pi(\beta_b)_1)\approx1.287$.
+\end{itemize}
+So $\lambda_2$ nearly saturates the bound, and the slow mode is close to the mode that changes only the ground-state population: $\ell$ is nearly constant on the excited levels.  Whether $|b|$ rises at high temperature is then decided by the small variation of $\ell$ over $\{2,3,4\}$, which by Lemma~\ref{lem:elim} with $m=1$ is governed by the couplings $\tilde a$ with $\gamma_1+\lambda_2<0$.  Consistently, the triplet $\{2,3,4\}$ fails its test \eqref{eq:t2} with the original rates and also with the $\lambda=0$ rates $\tilde a$ (floating-point evaluation), but satisfies \eqref{eq:t2} when the rates $\tilde a$ at $\lambda=\lambda_2$ are inserted: for Theorem~\ref{thm:robust} the formal $\kappa$ is $-0.00137\ldots<1$ and the residual of \eqref{eq:t2} lies in $[3.39436930,3.39436933]>0$ (certified); for Theorem~\ref{thm:main} the residual is about $+5.4\times10^{-3}$ relative to the largest rate (floating-point only).
+
+This is a heuristic explanation, not a theorem: the tests of \cite{AFG} are derived for genuine three-level generators, and we do not claim that the tests applied to $\tilde a$ are necessary or sufficient for anything.  What the identity does show is the quantity the triplet tests miss: the slowest eigenvalue $\lambda_2$ of the full chain, through the factor $1/(\gamma_m+\lambda_2)$, which compares it with the escape rate of the level outside the triplet.
+
+\section{Verification procedure}
+
+For Theorem~\ref{thm:main}, every step above is a finite exact computation over $\mathbb Q$; no floating-point value is used in any decision.
+\begin{enumerate}
+\item Build $\tau M_\varepsilon$ with $\delta=2^{-64}$ as an exact rational matrix at $\varepsilon=0$ and $\varepsilon=10^{-6}$.  Check column sums zero, $M\,q=0$, detailed balance $M_{ij}q_j=M_{ji}q_i$ and positivity of off-diagonal entries.
+\item For each triplet compute $\kappa$ and both residuals exactly at the two endpoints; they are affine in $\varepsilon$, so endpoint signs cover $[0,10^{-6}]$.  Require that no branch passes, with strict failure at $\varepsilon=10^{-6}$.
+\item Expand $\det(zI-\tau M_0)$ over the $24$ permutations and compare with $z f(z)$ at the actual $\delta$; also compare at $\delta=0,1,2,3,4$, which proves the identity as polynomials in $\delta$ (each coefficient has degree at most $4$ in $\delta$).
+\item Evaluate $f$ at the six rational interval endpoints and require sign changes; shift the intervals by $-\tfrac32\cdot10^{-6}$ and require disjointness.
+\item With $\mu_2$ and $\varepsilon$ as rational intervals, compute $\det B_{JJ}$ and the Cramer quotients by outward interval arithmetic; require $0\notin\det B_{JJ}$ and the sign pattern of $\ell$.
+\item Form $\pi$ at $t=\tfrac{255}{256}$ and $t=\tfrac{127}{128}$ exactly; require $b(\beta_h)>0$, $b(\beta_c)>0$ and $b(\beta_c)-b(\beta_h)>0$ for the interval lower bounds.
+\end{enumerate}
+The ancillary file \texttt{check\_four\_state.py} (Python standard library only, \texttt{fractions.Fraction}) performs steps 1--6 and writes all rational endpoints to a JSON file; its checks raise exceptions and remain active under \texttt{python -O}.  A run with Python~3.14 returned \texttt{PASS} in under $0.01$\,s of arithmetic time and reproduced every interval stated above.  The script certifies the finite arithmetic; the use of Weyl's inequality, Cramer's rule, the Schur determinant identity and the spectral expansion is the mathematical argument given in Section~3.
+
+For Theorem~\ref{thm:robust}, the ancillary file \texttt{check\_robust\_four\_state.py} (Python standard library only) reads the data from \texttt{robust\_witness.json} and performs the interval computation described in the proof: the exponential enclosures, the triplet tests with certified relative margins, the interval characteristic polynomial and the sign changes at the given brackets, the interval Cramer solve, and the amplitudes.  It also certifies the two diagnostics of Section~\ref{sec:mechanism} ($\gamma_1+\lambda_2<0$ and the sign of the residual of \eqref{eq:t2} for the triplet $\{2,3,4\}$ with the rates $\tilde a$ at $\lambda=\lambda_2$).  All decisions raise exceptions and remain active under \texttt{python -O}.  A run with Python~3.14 returned \texttt{PASS} in under $0.1$\,s and reproduced every interval stated in Theorem~\ref{thm:robust}.  As an independent check, a $50$-digit floating-point computation with \texttt{mpmath} gave values inside all these intervals; it is not part of the proof.
+
+For Proposition~\ref{prop:rational}, the ancillary file \texttt{check\_rational\_four\_state.py} (Python standard library only, \texttt{fractions.Fraction}, no rounding) reads the integers $n_i$, the three rational Boltzmann factors, the conductances and the eigenvalue brackets from \texttt{rational\_witness.json}.  It checks the generator (column sums, stationarity of $\pi(\beta_b)$, detailed balance, positivity), computes every $\kappa$, residual and relative margin exactly, expands $\det(zI-M)$ over the $24$ permutations and checks the sign changes of $f$, and performs the interval Cramer solve and the amplitude evaluation of the proof.  All decisions raise exceptions and remain active under \texttt{python -O}.  A run with Python~3.14 returned \texttt{PASS} in under $0.1$\,s and reproduced every number stated in Proposition~\ref{prop:rational}; a $60$-digit \texttt{mpmath} computation gave values inside these intervals (not part of the proof).  The same script, given the data of Theorem~\ref{thm:main} at $\varepsilon=10^{-6}$ with the brackets of Section~3(ii), also returns \texttt{PASS}; this checks a single value of $\varepsilon$ only.
+
+\section*{AI assistance disclosure}
+
+OpenAI GPT-5.6 Sol, accessed through ChatGPT and Codex, was used to find and audit the first counterexample and its exact verification, and for drafting.  Anthropic Claude Opus 5.5, used through Claude Code, was used to write the note, find and certify the robust witness of Theorem~\ref{thm:robust}, and for the mechanism section.  Anthropic Claude Opus 5.5 (Claude Code) produced the exact rational variant of Proposition~\ref{prop:rational} and its checker \texttt{check\_rational\_four\_state.py}.  The author reviewed and takes responsibility for every statement and proof.  AI systems are not authors of this work, and the work has not been peer reviewed.
+
+\begin{thebibliography}{9}
+
+\bibitem{AFG}
+I.~Avitan, R.~Factor, and D.~Gelbwaser-Klimovsky,
+\emph{Necessary conditions for the Markovian Mpemba effect},
+arXiv:2603.04567v1 [cond-mat.stat-mech] (2026).
+\url{https://arxiv.org/abs/2603.04567}
+
+\bibitem{GK}
+D.~Gelbwaser-Klimovsky,
+\emph{Efficient protocol for the Markovian Mpemba effect in $N$-level systems},
+arXiv:2609.09988v1 [cond-mat.stat-mech] (2026).
+\url{https://arxiv.org/abs/2609.09988}
+
+\bibitem{LuRaz}
+Z.~Lu and O.~Raz,
+\emph{Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{114}(20) (2017), 5083--5088,
+\href{https://doi.org/10.1073/pnas.1701264114}{doi:10.1073/pnas.1701264114};
+preprint arXiv:1609.05271 (2016), titled \emph{Anomalous cooling and heating -- the Mpemba effect and its inverse}.
+
+\bibitem{KRHV}
+I.~Klich, O.~Raz, O.~Hirschberg, and M.~Vucelja,
+\emph{Mpemba index and anomalous relaxation},
+Phys.\ Rev.\ X \textbf{9} (2019), 021060,
+\href{https://doi.org/10.1103/PhysRevX.9.021060}{doi:10.1103/PhysRevX.9.021060};
+arXiv:1711.05829.
+
+\bibitem{TBLRV}
+G.~Teza, J.~Bechhoefer, A.~Lasanta, O.~Raz, and M.~Vucelja,
+\emph{Speedups in nonequilibrium thermal relaxation: Mpemba and related effects},
+Phys.\ Rep.\ \textbf{1164} (2026), 1--97,
+\href{https://doi.org/10.1016/j.physrep.2025.10.009}{doi:10.1016/j.physrep.2025.10.009};
+arXiv:2502.01758.
+
+\bibitem{WV}
+M.~R. Walker and M.~Vucelja,
+\emph{Mpemba effect in terms of mean first passage time},
+arXiv:2212.07496v4 [cond-mat.stat-mech] (2023).
+\url{https://arxiv.org/abs/2212.07496}
+
+\bibitem{LVCWH}
+Y.~Liu, T.~Van~Vu, R.~Ch\'etrite, F.~van~Wijland, and H.~Hayakawa,
+\emph{Predicting the conditions for observing the Mpemba effect},
+arXiv:2606.03445v4 [cond-mat.stat-mech] (2026).
+\url{https://arxiv.org/abs/2606.03445}
+
+\bibitem{OHI}
+N.~Ohga, H.~Hayakawa, and S.~Ito,
+\emph{Microscopic theory of Mpemba effects and a no-Mpemba theorem for monotone many-body systems},
+arXiv:2410.06623v2 [cond-mat.stat-mech] (2024).
+\url{https://arxiv.org/abs/2410.06623}
+
+\end{thebibliography}
+
+\appendix
+
+\section{The numerical search (numerical evidence only)}\label{app:search}
+
+Nothing in this appendix is proved; it records how the example of Theorem~\ref{thm:robust} was found and what the search did not find.  Units are $\beta_b=1$, so energies are measured in units of $k_BT_b$; write $\varrho=\beta_h/\beta_b$ and $s=\beta_b(E_2-E_1)$.  The score was the minimum of (relative margin of the worst triplet)$/10^{-3}$ and (relative amplitude gap)$/10^{-2}$, where the gap is $\max_{\varrho\beta_b\le\beta_h<\beta_c\le\beta_b}(|b(\beta_c)|-|b(\beta_h)|)/|b(\beta_c)|$ on a grid; a branch with $\kappa$ within the margin of $1$ was required to fail in both lines.  Eigenvectors were computed in double precision from the symmetrized generator.
+\begin{itemize}
+\item \emph{Global search.}  Differential evolution over $E\in[0,5]^4$ with spacings $\ge0.05$, $\beta_b\in(0.1,6]$, $\beta_h\ge0.1$, $|\ln d_{ij}|\le8$ and smallest bath weight $\ge10^{-6}$, several seeds: no point was found with all four triplets failing and any Mpemba gap.  Without the triplet constraints, gaps of $100\%$ (a sign change of $b$) were found at once.
+\item \emph{Continuation} from the example of Theorem~\ref{thm:main} (Nelder--Mead, step-wise tightening of $\beta_bE_4$, $\varrho$ and $s$).  Best scores found, as (worst relative triplet margin, relative gap):
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$\beta_bE_4\le$ & $\varrho$ & $s$ & margin & gap\\
+\midrule
+$6$ & $0$ & $3\times10^{-4}$ & $9.3\times10^{-4}$ & $0.93\%$\\
+$6$ & $0$ & $0.03$ & $3.8\times10^{-5}$ & $0.04\%$\\
+$10$ & $0$ & $0.07$ & $1.1\times10^{-3}$ & $1.1\%$\\
+$10$ & $0.02$ & $0.02$ & $1.4\times10^{-3}$ & $1.4\%$\\
+$15$ & $0.02$ & $0.1$ & $1.2\times10^{-3}$ & $1.2\%$\\
+$20$ & $0.02$ & $0.2$ & $8.7\times10^{-4}$ & $0.87\%$\\
+$20$ & $0.05$ & $0.003$ & $1.3\times10^{-3}$ & $1.3\%$\\
+$20$ & $0.05$ & $0.1$ & $1.3\times10^{-4}$ & $0.13\%$\\
+$30$ & $0.07$ & $0.001$ & $3.7\times10^{-4}$ & $0.37\%$\\
+$30$ & $0.1$ & $0.001$ & \multicolumn{2}{c}{none found}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All $62$ optimized continuation points with worst relative margin $\ge10^{-4}$ have a ground pair that is close in energy and weakly coupled directly ($d_{12}$ at most $0.05$ times every other conductance), triplets $124$, $134$, $234$ failing by margins within a factor $2$ of each other, and $\gamma_1<|\lambda_2|$, the structure discussed in Section~\ref{sec:mechanism}.  Theorem~\ref{thm:robust} is the $\beta_bE_4\le15$, $\varrho=0.02$, $s=0.1$ point with rounded data, rescaled to $E_4=5$.
+\end{itemize}
+The search is local and not exhaustive.  It suggests a trade-off between the margins, the size of $\beta_bE_4$, the closeness of the ground pair and the hot temperature, and in particular that examples with $\beta_bE_{\max}\lesssim6$ or $\beta_h\gtrsim0.1\,\beta_b$ that meet the margins of Theorem~\ref{thm:robust} are rare or absent; we have not proved either statement.
+
+\end{document}
