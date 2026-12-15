@@ -4,6 +4,20 @@ For a bath at positive temperature, can the transition rates on every three-leve
 
 Eliminating the ground level helps explain the discrepancy. In the slow eigenvector equation the effective couplings among the remaining levels depend on the slow eigenvalue itself. Checking triplets of the original rates misses this dependence. See Section 6 of the [paper](paper/main.tex).
 
+<!-- mathematical-illustration -->
+## How can a hotter system overtake a cooler one?
+
+Prepare two copies of a system at different temperatures, then put both in the same colder bath. Each copy can occupy four energy levels. In the example below, the hotter copy’s distribution over those levels starts farther from equilibrium. Watch the gap change sign as the two distributions relax.
+
+At late times, what matters is how much of the slowest decaying pattern each copy started with. The hotter copy has less. Petkov certifies this ordering even though all four ways of choosing three levels fail the proposed rate test. That gives a counterexample to the positive-temperature conjecture of Avitan, Factor and Gelbwaser-Klimovsky. Their zero-temperature theorem still stands.
+
+![The hotter distribution goes from about 3 percent farther from equilibrium to about 1.2 percent closer as the relative distance crosses zero.](docs/intuition/motion.gif)
+
+The crossing near $t=0.662$ comes from numerical evolution of the rational example in total variation distance, while the exact certificate establishes the late-time ordering.
+
+[Reproduce the animation](docs/intuition/make_motion.py)
+<!-- /mathematical-illustration -->
+
 ## Start with the rational example
 
 Use Python 3.10 or later with the standard library. Run from the repository root.
