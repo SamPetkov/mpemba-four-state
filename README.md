@@ -1,5 +1,7 @@
 # A four-state Mpemba effect missed by all four triplet tests
 
+[Lean proofs](lean/) · [Scope and assumptions](lean/SCOPE.md) · [Axiom checks for 11 declarations](lean/VERIFICATION.md) · [Replay instructions](lean/REPLAY.md)
+
 For a bath at positive temperature, can the transition rates on every three-level subset exclude faster relaxation from a hotter initial state? These reversible four-state chains give counterexamples to that proposed test. Every triplet fails its rate condition. Yet the hotter preparation has a smaller absolute projection onto the slowest decaying mode, so it lies closer to equilibrium at sufficiently late times. The zero-temperature theorem has different hypotheses.
 
 Eliminating the ground level helps explain the discrepancy. In the slow eigenvector equation the effective couplings among the remaining levels depend on the slow eigenvalue itself. Checking triplets of the original rates misses this dependence. See Section 6 of the [paper](paper/main.tex).
@@ -43,7 +45,7 @@ Write $b_h$ and $b_c$ for the hot and cold projections with the normalization us
 | Theorem 3 | [Robust example](paper/anc/check_robust_four_state.py) with [input](paper/anc/robust_witness.json), enclosed exponentials | [0.002149647005, 0.002149647790] |
 | Proposition 4 | [Rational variant](paper/anc/check_rational_four_state.py), exact fractions | [0.0021536654, 0.0021536656] |
 
-The first family writes `paper/anc/four-state-receipt.json` beside the script. The other two print JSON and accept optional input and output paths. Each script raises an exception on failure even when run with `python -B -O`. The checks concern these explicit witnesses and their late-time slow mode. They do not determine the prevalence of the effect or a universal crossing time. No Lean formalization is included.
+The first family writes `paper/anc/four-state-receipt.json` beside the script. The other two print JSON and accept optional input and output paths. Each script raises an exception on failure even when run with `python -B -O`. The checks concern these explicit witnesses and their late-time slow mode. They do not determine the prevalence of the effect or a universal crossing time.
 
 ## Source and attribution
 
